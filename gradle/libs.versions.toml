@@ -2,6 +2,7 @@
 agp = "8.7.0"
 kotlin = "2.1.20"
 ktor = "3.1.1"
+ergo = "1.1.0"
 kotlinx-serialization = "1.7.3"
 kotlinx-coroutines = "1.9.0"
 kotlinx-datetime = "0.6.1"
@@ -10,7 +11,9 @@ kable = "0.35.0"
 [libraries]
 kable-core = { module = "com.juul.kable:kable-core", version.ref = "kable" }
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
+ktor-client-java = { module = "io.ktor:ktor-client-java", version.ref = "ktor" }
 ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
+kmp-ergo-core = { module = "com.ergonomics:kmp-ergo-core", version.ref = "ergo" }
 ktor-client-darwin = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor" }
 ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
 ktor-client-encoding = { module = "io.ktor:ktor-client-encoding", version.ref = "ktor" }

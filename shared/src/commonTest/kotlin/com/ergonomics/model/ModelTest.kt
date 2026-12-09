@@ -8,7 +8,7 @@ class ModelTest {
     fun `PostureQuality has 5 levels`() = assertEquals(5, PostureQuality.entries.size)
 
     @Test
-    fun `PostureState has 6 states`() = assertEquals(6, PostureState.entries.size)
+    fun `PostureState has 7 states`() = assertEquals(7, PostureState.entries.size)
 
     @Test
     fun `FatigueLevel has 4 levels`() = assertEquals(4, FatigueLevel.entries.size)
@@ -37,5 +37,10 @@ class ModelTest {
         assertEquals(170, p.heightCm)
         assertEquals(65, p.weightKg)
         assertEquals(BodyType.AVERAGE, p.bodyType)
+    }
+
+    @Test
+    fun `BodyType includes the heavier multiplier used by the seat app`() {
+        assertEquals(1.4, BodyType.OBESE.loadMultiplier)
     }
 }

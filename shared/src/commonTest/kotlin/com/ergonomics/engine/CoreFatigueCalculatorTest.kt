@@ -15,8 +15,9 @@ class CoreFatigueCalculatorTest {
 
     @Test
     fun `moderate sitting produces mild fatigue`() {
-        val r = calc.calculate(sittingDurationSeconds = 3600, asymmetryIndex = 0.8, tiltDeviationDeg = 10.0)
-        assertTrue(r.fatigueIndex in 20.0..40.0, "应为轻度: ${r.fatigueIndex}")
+        // 2 小时、15° 偏离、不对称 0.7。按公开权重落在轻度区间 [25, 50)。
+        val r = calc.calculate(sittingDurationSeconds = 7_200, asymmetryIndex = 0.7, tiltDeviationDeg = 15.0)
+        assertTrue(r.fatigueIndex in 25.0..<50.0, "应为轻度: ${r.fatigueIndex}")
         assertEquals(FatigueLevel.MILD, r.level)
     }
 
