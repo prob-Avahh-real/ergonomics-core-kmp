@@ -43,7 +43,7 @@ class CoreFatigueCalculator(
         val conditionFactor = if (knownConditions.isNotEmpty()) 1.15 else 1.0
 
         val fatigueIndex = (rawIndex * conditionFactor).coerceIn(0.0, 100.0)
-        val cumulativeStrain = fatigueIndex * (1.0 + sittingDurationSeconds / strainDivisor).coerceAtMost(200.0)
+        val cumulativeStrain = (fatigueIndex * (1.0 + sittingDurationSeconds / strainDivisor)).coerceAtMost(200.0)
 
         val level = when {
             fatigueIndex < 25.0 -> FatigueLevel.COMFORTABLE

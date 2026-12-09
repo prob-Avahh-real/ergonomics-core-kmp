@@ -50,4 +50,21 @@ class InMemoryStoreTest {
         repeat(500) { s.add(TestItem(it)) }
         assertEquals(500, s.count(), "并发添加不应丢数据")
     }
+
+    @Test
+    fun `schema version is 1`() {
+        assertEquals(1, InMemoryStore<TestItem>().schemaVersion)
+        assertEquals(InMemoryStore.SESSION_SCHEMA_VERSION, InMemorySessionStore<TestItem>(1).schemaVersion)
+    }
+
+    @Test
+    fun `save loadAll and delete share one store`() = runTest {
+        val store = InMemorySessionStore<TestItem>(10, idOf = { it.id.toString() })
+        store.save(TestItem(7))
+        store.save(TestItem(8))
+        assertEquals(listOf(7, 8), store.loadAll().map { it.id })
+        assertTrue(store.delete("7"))
+        assertEquals(listOf(8), store.loadAll().map { it.id })
+        assertFalse(store.delete("7"))
+    }
 }

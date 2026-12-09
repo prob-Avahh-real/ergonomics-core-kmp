@@ -7,7 +7,7 @@
 ```
 shared/commonMain/
 ├── model/
-│   ├── Enums.kt          — PostureQuality, PostureState, FatigueLevel, ConnectionState, BodyType
+│   ├── Enums.kt          — PostureQuality, PostureState, FatigueLevel, BodyType
 │   └── Entities.kt       — UserProfile, CorrectionGuidance, FatigueData, DailyStats
 ├── data/
 │   ├── SessionStore.kt   — ISessionStore<T>, InMemoryStore<T> (Mutex 线程安全)
@@ -18,6 +18,9 @@ shared/commonMain/
 ├── platform/
 │   ├── BleAdapter.kt     — expect BLE (Kable)
 │   └── PlatformInfo.kt   — expect 平台信息
+├── ble/
+│   ├── BleSessionMachine.kt — 显式 BLE 会话状态机
+│   └── FrameContract.kt     — TI CC254x / 通用 IMU 帧契约
 └── ErgoConfig.kt         — 全局常量
 ```
 
@@ -25,10 +28,11 @@ shared/commonMain/
 
 - **lumiposture-kmp** — 智能腰托 (BLE + 疲劳计算)
 - **verdseat-kmp** — 翠座/智能坐垫 (BLE + 坐姿纠正)
+- **walkfree-kmp** — 步态监测 (BLE + IMU)
 
 ## 构建
 
 ```bash
-./gradlew :shared:build        # 编译
-./gradlew :shared:allTests     # 测试 (4 类, 24 用例)
+./gradlew :shared:jvmTest
+./gradlew -p samples/consumer :app:compileKotlin
 ```

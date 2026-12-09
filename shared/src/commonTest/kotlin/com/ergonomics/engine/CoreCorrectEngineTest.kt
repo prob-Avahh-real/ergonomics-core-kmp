@@ -34,6 +34,13 @@ class CoreCorrectEngineTest {
     }
 
     @Test
+    fun `scoliotic shift is a poor posture`() {
+        val g = engine.compute(PostureState.SCOLIOTIC, 0.0, 30.0)
+        assertEquals(PostureQuality.POOR, g.severity)
+        assertTrue(kotlin.math.abs(g.shoulderAlignDeg) > 0)
+    }
+
+    @Test
     fun `pelvic clamp`() {
         val g = engine.compute(PostureState.ANTERIOR_TILT, 80.0, 0.0)
         assertTrue(kotlin.math.abs(g.pelvicTiltAdjustDeg) <= 15.0)

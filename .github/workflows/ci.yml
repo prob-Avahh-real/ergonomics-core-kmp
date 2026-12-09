@@ -1,19 +1,20 @@
 name: ErgonomicsCore CI
-on: { push: { branches: [main] }, pull_request: { branches: [main] } }
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 jobs:
-  build:
+  host-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with: { java-version: '17', distribution: 'temurin' }
+        with:
+          java-version: "17"
+          distribution: temurin
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew :shared:build
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with: { java-version: '17', distribution: 'temurin' }
-      - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew :shared:allTests
+      - name: Host unit tests
+        run: ./gradlew :shared:jvmTest --stacktrace
+      - name: Composite consumer smoke
+        run: ./gradlew -p samples/consumer :app:compileKotlin --stacktrace

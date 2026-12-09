@@ -4,7 +4,7 @@ Ergonomics Core KMP 人体工学共享核心库 — BLE 基础设施 + 坐姿模
 
 ## 用途与 Target 判定
 
-Kotlin Multiplatform / Compose 工程（已归档）
+Kotlin Multiplatform 共享核心库
 
 - 移动端：不适用（KMP 共享核心库，由宿主 App 产出 APK/IPA）
 - 智能硬件：需要
@@ -19,12 +19,13 @@ Kotlin Multiplatform / Compose 工程（已归档）
 ## 命令
 
 ```bash
-# 见 README；归档工程以只读/小修为主
+./gradlew :shared:jvmTest
+./gradlew -p samples/consumer :app:compileKotlin
 ```
 
 ## 状态
 
-已归档。默认只做必要修复与知识库同步，不新开大范围需求。
+Wave 1 共享内核（`com.ergonomics:kmp-ergo-core`）。下游 `lumiposture-kmp`、`verdseat-kmp`、`walkfree-kmp` 仍是独立仓库，接入方式见 `docs/MIGRATION.md`。
 
 ## 助手约束
 

@@ -1,5 +1,6 @@
 package com.ergonomics.engine
 
+import com.ergonomics.ErgoConfig
 import com.ergonomics.model.*
 
 /// 坐姿纠正引擎接口 — 跨产品通用
@@ -36,7 +37,7 @@ class CoreCorrectEngine(
             severity = when (postureState) {
                 PostureState.NEUTRAL -> PostureQuality.EXCELLENT
                 PostureState.ANTERIOR_TILT, PostureState.POSTERIOR_TILT -> PostureQuality.FAIR
-                PostureState.LATERAL_SHIFT -> PostureQuality.POOR
+                PostureState.LATERAL_SHIFT, PostureState.SCOLIOTIC -> PostureQuality.POOR
                 PostureState.SLOUCHING -> PostureQuality.POOR
                 PostureState.KYPHOTIC -> PostureQuality.CRITICAL
             }
@@ -51,12 +52,14 @@ class CoreCorrectEngine(
     }
 
     private fun lateralAdjustment(imbalancePct: Double): Double {
-        val raw = imbalancePct / 100.0 * 10.0
-        return if (raw < 0.15) 0.0 else raw.coerceIn(-maxLateralCm, maxLateralCm)
+        val fraction = imbalancePct / 100.0
+        if (kotlin.math.abs(fraction) < ErgoConfig.Correction.LATERAL_IMBALANCE_THRESHOLD) return 0.0
+        val raw = fraction * 10.0
+        return raw.coerceIn(-maxLateralCm, maxLateralCm)
     }
 
     private fun shoulderAlign(state: PostureState, imbalancePct: Double): Double = when (state) {
-        PostureState.LATERAL_SHIFT -> imbalancePct * 0.2
+        PostureState.LATERAL_SHIFT, PostureState.SCOLIOTIC -> imbalancePct * 0.2
         else -> 0.0
     }
 
